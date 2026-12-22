@@ -220,8 +220,8 @@ const fbView = new Uint8Array(W * H);      // the picture being shown: one byte 
 // Phosphor persistence: a pixel that is lit is at full brightness. The frame after it goes out it is at TRAIL_START (a fraction of full brightness: the
 // strength of the afterglow), and from then on it fades by a fixed fraction, TRAIL_DECAY, every game frame (20ms): the closer to 1, the longer the
 // trail. So anything that moves leaves a trail behind it. lum holds each pixel's brightness, 0 to 255.
-const TRAIL_START = 0.35;
-const TRAIL_DECAY = 0.9;
+const TRAIL_START = 0.30;
+const TRAIL_DECAY = 0.8;
 const lum = new Uint8Array(W * H);
 function newFrame() {
   litPrevCtx.clearRect(0, 0, W, H); litPrevCtx.drawImage(lit, 0, 0);
@@ -254,8 +254,8 @@ function draw() {
     glowBC.clearRect(0, 0, W / 4, H / 4); glowBC.drawImage(glowA, 0, 0, W / 4, H / 4);
     ctx.imageSmoothingEnabled = true;
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.55; ctx.drawImage(glowA, 0, 0, W * S, H * S);
-    ctx.globalAlpha = 0.45; ctx.drawImage(glowB, 0, 0, W * S, H * S);
+    ctx.globalAlpha = 0.25; ctx.drawImage(glowA, 0, 0, W * S, H * S);
+    ctx.globalAlpha = 0.15; ctx.drawImage(glowB, 0, 0, W * S, H * S);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   }
   ctx.imageSmoothingEnabled = false;
